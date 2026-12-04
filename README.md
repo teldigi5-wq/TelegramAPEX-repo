@@ -68,6 +68,25 @@ Ordinary FFmpeg/Lanczos “4K upscale” **resizes** a video; it does not invent
 
 **Traceable security work:** [PR #5](https://github.com/teldigi5-wq/TelegramAPEX-repo/pull/5) upgraded Electron, added pinned dependency audits and successfully exercised an integrated Windows build. Passing these checks is **not** the same as independent penetration testing or a signed production installer.
 
+## Engineering challenges and how we solved them
+
+| # | Challenge | How we solved it |
+| --- | --- | --- |
+| 1 | **Path traversal through crafted media names** when downloading and previewing | Media paths are canonicalised and confined to the download root (#4). |
+| 2 | **Unbounded pagination** draining memory or rate limits | Pagination parameters are validated and capped (#3). |
+| 3 | **The local backend API reachable from other origins** | A loopback `Host` header and browser-origin boundaries are enforced. |
+| 4 | **Electron privilege escalation from renderer content** | The desktop privilege boundary is protected, and the release went through an audited Electron remediation (#5). |
+| 5 | **Packaging a Python backend inside a Windows desktop app** | PyInstaller backend plus an Electron shell, with tolerance for missing optional assets such as icons. |
+| 6 | **Preview bugs and slow media** | Real video streaming, preview fixes, a refresh action and optional AI upscaling. |
+
+## Branches and development workflow
+
+| Prefix | Purpose |
+| --- | --- |
+| `main` | Audited release line |
+| `security/*` | Traversal, pagination and origin hardening |
+| `docs/*` | Documentation |
+
 ## Quick start from source
 
 **Requirements:** Windows for the included launch scripts, Python 3.12 recommended, a Telegram account you own and API credentials from [my.telegram.org/apps](https://my.telegram.org/apps). Additional packages are installed by the launch script.
