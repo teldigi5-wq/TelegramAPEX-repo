@@ -11,7 +11,7 @@ markupsafe==3.0.4
 pefile==2024.8.26
 pillow==13.0.0
 pyaes==1.6.1
-pyasn1==0.6.4
+pyasn1==0.6.5
 pyinstaller==6.22.3
 pyinstaller-hooks-contrib==2026.9
 pywin32-ctypes==0.2.3
